@@ -1,0 +1,468 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Tahoma', 'Segoe UI', sans-serif;
+  background-image: url('./bg.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  background-size: cover;
+  min-height: 100vh;
+  color: white;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.hero {
+  margin-top: 50px;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 35px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.instagram-button {
+  display: inline-block;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: white;
+  padding: 14px 35px;
+  border-radius: 50px;
+  font-size: 1.3rem;
+  text-decoration: none;
+  margin-bottom: 50px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  transition: all 0.3s;
+  z-index: 1;
+}
+
+.instagram-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.form-section, .waiting-message, .matched-message, .closed-message {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px 30px;
+  margin: 20px auto 100px auto; /* فاصله زیاد از پایین برای فوتر */
+  max-width: 520px;
+  flex: 1;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1;
+  overflow: visible; /* مهم: اجازه می‌ده dropdown بیرون بزنه بدون تداخل */
+}
+
+.input-group {
+  margin-bottom: 30px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+}
+
+.input-group input {
+  width: 100%;
+  padding: 18px;
+  border-radius: 20px;
+  border: none;
+  font-size: 1.3rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+  margin-bottom: 35px;
+}
+
+.dropdown-selected {
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 18px;
+  border-radius: 20px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 1.3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown-arrow {
+  margin-left: auto;
+  font-size: 1.6rem;
+}
+
+.dropdown-options {
+  position: relative; /* تغییر از absolute به relative */
+  top: auto; /* حذف top */
+  left: auto;
+  transform: none;
+  width: 100%;
+  max-height: 450px; /* ارتفاع دلخواهت – کم نمی‌شه */
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  z-index: 10;
+  padding: 15px;
+  margin-top: 20px; /* فاصله از بالا */
+}
+
+.dropdown-option {
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  border-radius: 15px;
+  transition: all 0.3s;
+  margin-bottom: 10px;
+}
+
+.dropdown-option:hover {
+  background: rgba(0, 212, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.game-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+
+.dropdown-option span {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.dropdown-option .count {
+  margin-left: auto;
+  color: #00d4ff;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.search-button {
+  background: linear-gradient(45deg, #00d4ff, #0099cc);
+  color: white;
+  border: none;
+  padding: 20px 60px;
+  font-size: 1.6rem;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+  transition: all 0.3s;
+  margin-top: auto;
+}
+
+.search-button:hover:not(:disabled) {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(0, 212, 255, 0.6);
+}
+
+.search-button:disabled {
+  background: #666;
+  cursor: not-allowed;
+}
+
+.waiting-message, .matched-message, .closed-message {
+  font-size: 1.8rem;
+  line-height: 2.4rem;
+}
+
+.matched-message h2 {
+  font-size: 3rem;
+  margin-bottom: 35px;
+}
+
+.instructions {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 30px;
+  border-radius: 20px;
+  margin-top: 35px;
+  font-size: 1.5rem;
+  line-height: 2.4rem;
+}
+
+.footer {
+  margin-top: 50px;
+  padding: 25px;
+  font-size: 1.1rem;
+  line-height: 2rem;
+  opacity: 0.95;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+  z-index: 1;
+}
+
+/* ریسپانسیو */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1.3rem;
+  }
+  .form-section, .waiting-message, .matched-message, .closed-message {
+    padding: 35px 25px;
+  }
+  .dropdown-options {
+    width: 96%;
+  }
+  .game-icon {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.App.dropdown-open .footer {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.settings-icon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  z-index: 10000;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 12px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s;
+}
+
+.settings-icon:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(30deg);
+}
+
+.settings-menu {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 15px;
+  width: 220px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+}
+
+.menu-item {
+  padding: 12px;
+  color: #333;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  text-align: right;
+  transition: background 0.2s;
+}
+
+.menu-item:hover {
+  background: #e0e0e0;
+}
+
+.menu-item:last-child {
+  margin-bottom: 0;
+}
+
+.follow-warning-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  gap: 8px;
+  animation: pulse 1.5s infinite;
+}
+
+.follow-warning-icon {
+  font-size: 1.4rem;
+}
+
+.follow-warning-text {
+  font-size: 1.2rem;
+  color: #ffd700; /* طلایی */
+  font-weight: 600;
+  text-shadow: 0 1px 5px rgba(0,0,0,0.6);
+}
+
+/* افکت پالس برای جلب توجه */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+/* کادر تبلیغاتی ثابت */
+.ad-banner {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100px; /* عرض کادر */
+  height: 180px; /* ارتفاع کادر */
+  cursor: pointer;
+  z-index: 9999;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.ad-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* عکس کل کادر رو پر می‌کنه بدون برهم خوردن نسبت */
+}
+
+.ad-banner.left {
+  left: 10px; /* فاصله از سمت چپ */
+}
+
+.ad-banner.right {
+  right: 10px; /* فاصله از سمت راست */
+}
+
+/* اختیاری: وقتی موس روشه کمی بزرگتر بشه */
+.ad-banner:hover {
+  transform: translateY(-50%) scale(1.05);
+  transition: transform 0.2s ease;
+}
+/* کادر تبلیغاتی ثابت */
+.ad-banner {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100px; /* عرض کادر */
+  height: 180px; /* ارتفاع کادر */
+  cursor: pointer;
+  z-index: 9999;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.ad-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* عکس کل کادر رو پر می‌کنه بدون برهم خوردن نسبت */
+}
+
+.ad-banner.left {
+  left: 10px; /* فاصله از سمت چپ */
+}
+
+.ad-banner.right {
+  right: 10px; /* فاصله از سمت راست */
+}
+
+/* اختیاری: وقتی موس روشه کمی بزرگتر بشه */
+.ad-banner:hover {
+  transform: translateY(-50%) scale(1.05);
+  transition: transform 0.2s ease;
+}
+
+.suggestion-message {
+  color: orange;
+  font-weight: bold;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+/* دایره‌های چرخان برای حالت waiting */
+.dots-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.dots-loader span {
+  width: 10px;
+  height: 10px;
+  background-color: #fff; /* رنگ دایره‌ها */
+  border-radius: 50%;
+  display: inline-block;
+  animation: dotsBounce 1.4s infinite ease-in-out both;
+}
+
+.dots-loader span:nth-child(1) {
+  animation-delay: 0s;
+}
+.dots-loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dots-loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotsBounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+.add-home-menu-item {
+  padding: 12px;
+  color: #333;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  text-align: right;
+  transition: background 0.2s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* فاصله بین آیکون و متن */
+}
+
+.add-home-menu-item:hover {
+  background: #e0e0e0;
+  transform: translateX(2px); /* کمی حرکت برای افکت hover */
+}
+
+.add-home-menu-item:last-child {
+  margin-bottom: 0;
+}

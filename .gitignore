@@ -1,0 +1,26 @@
+# محیط مجازی پایتون
+venv/
+__pycache__/
+*.pyc
+
+# فولدرهای node
+node_modules/
+
+# بیلد فرانت‌اند
+frontend/build/
+frontend/dist/
+
+# فایل‌های موقتی
+.DS_Store
+Thumbs.db
+
+# فایل‌های محیطی
+.env
+.env.local
+
+# فایل‌های IDE
+.vscode/
+.idea/
+
+# لاگ‌ها
+*.log

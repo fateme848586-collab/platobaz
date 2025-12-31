@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="theme-color" content="#0099cc" />
+    <meta name="description" content="هماهنگی سریع بازیکنان Plato - بازی کن، برنده شو، جایزه بگیر" />
+
+    <!-- آیکون‌ها -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/icons/icon-192.png" />
+
+    <!-- Manifest برای PWA -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <title>PlatoBazi</title>
+  </head>
+  <body>
+    <noscript>برای اجرای این سایت، جاوااسکریپت را فعال کنید.</noscript>
+    <div id="root"></div>
+
+    <!-- اسکریپت نصب PWA (برای دکمه Add to Home Screen) -->
+    <script>
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+
+        // می‌توانیم دکمه‌ای در React داشته باشیم که با کلیک آن prompt را نمایش دهد
+        window.showInstallPrompt = () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+              if (choiceResult.outcome === 'accepted') {
+                console.log('کاربر نصب را پذیرفت');
+              } else {
+                console.log('کاربر نصب را رد کرد');
+              }
+              deferredPrompt = null;
+            });
+          }
+        };
+      });
+    </script>
+  </body>
+</html>
